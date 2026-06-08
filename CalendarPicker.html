@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+
+
+    <form>
+
+        <!-- calendar Picker -->
+
+        <label for="date">Choose a date:</label>
+        <input type="date" id="date" name="date">
+
+        <!-- Days of the Week -->
+
+        <label for="day">Choose a day:</label>
+        <select id="day" name="day">
+            <option value="">Select a day:</option>
+            <option>Sunday</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+        </select>
+        
+    </form>
+    <script>
+        flatpickr("#date", {
+            dateFormat: "Y-m-d"
+        });
+    </script>
+
+</body>    
+</html>

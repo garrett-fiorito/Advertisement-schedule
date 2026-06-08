@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="sprint3.css">
+    <title>Ad Schedule</title>
+</head>
+<body>
+    <header>
+        <img src="/P48_Logo.png" alt="P48 Logo" id="logo">
+    </header>
+
+    <h2>Advertisement Scheduler</h2>
+
+    <!-- Week Selector Panel -->
+    <section id="week-selector-panel">
+
+        <div id="week-grid-nav">
+            <button id="btn-prev-month"> &#8592; </button>
+            <span id="month-year-label"></span>
+            <button id="btn-next-month"> &#8594; </button>
+            <span id="yearly-total-label">Total: <span id="yearly-total">$0.00</span></span>
+        </div>
+
+        <p class="selector-hint">Click a week to select it</p>
+
+        <!-- Calendar -->
+        <div id="calendar-grid"></div>
+
+        <div id="selection-summary">
+            <span id="selected-count-label">No weeks selected</span>
+            <button id="btn-clear-weeks" style="display:none;">Clear</button>
+        </div>
+
+        <button id="btn-add-schedule" disabled>+ Add New Schedule</button>
+
+    </section>
+
+    <!-- Schedules -->
+    <section id="schedules-container"></section>
+
+    <footer>
+        <br><br>
+        <a href="index.html">Back to Home</a>
+    </footer>
+
+    <script src="sprint3.js"></script>
+</body>
+</html>

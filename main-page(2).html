@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <title>Ad Schedule</title>
+</head>
+<body>
+    <header>
+        <img src="/P48_Logo.png" alt="P48 Logo" id="logo">
+    </header>
+    <h2>Schedule/Bill for Advertisment</h2>
+    <h3>Weekly Schedule</h3>
+    <!--Bria added code here -->
+    <h3 id="scheduler-title" class="scheduler-title"></h3>
+       
+    <div id="week-nav">
+        <button id="btn-prev"> &#8592; </button>
+        <span id="week-range-label"> </span>
+        <button id="btn-next"> &#8594; </button>
+    </div>
+    
+    <form id="datepicker">
+    <!-- calendar Picker -->
+        <label for="date">Select a Week:</label>
+        <input type="text" id="date" name="date">
+        
+   <!-- Bria added code here for client's name -->     
+        <label for="client-name">Client Name:</label>
+<input type="text" id="client-name" name="client-name" placeholder="Enter client name">
+<p id="client-name-display" class="client-name"></p>
+    </form>
+    
+    
+    <script>
+        flatpickr("#date", {
+            dateFormat: "Y-m-d"
+        });
+    </script>
+    
+    <table border="1" id="schedule-table">
+        <thead>
+            <tr>
+                <th>
+                    <div class="daypart-column">
+                        <span>Day Part</span>
+                    <button id="daypart" type="button" onclick="addDayPart()">Add New Daypart</button>
+                    </div>
+                </th>
+                <th>Ads</th>
+                <th>Duration</th>
+                <th id="day-0">Mon</th>
+                <th id="day-1">Tue</th>
+                <th id="day-2">Wed</th>
+                <th id="day-3">Thu</th>
+                <th id="day-4">Fri</th>
+                <th id="day-5">Sat</th>
+                <th id="day-6">Sun</th>
+                <th>Rate</th>
+                <th>Remove</th>
+                <th>Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td contenteditable="true">Mornings (7am-10am)</td>
+                <td class="ads" contenteditable="false"></td>
+                <td>
+                    <select name="duration">
+                        <option value="15">:15</option>
+                        <option value="30">:30</option>
+                        <option value="45">:45</option>
+                        <option value="60">:60</option>
+                    </select>
+                </td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td class="rate" contenteditable="true"></td>
+                
+                <td>
+                    <button type="button" class="remove-btn" onclick="removeDayPart(this)">
+                        Remove
+                    </button>
+                </td>
+                
+                <td class="cost" contenteditable="false">$0.00</td>
+            </tr>
+            <tr>
+                <td contenteditable="true">Middays (10am-3pm)</td>
+                <td class="ads" contenteditable="false"></td>
+                <td>
+                    <select name="duration">
+                        <option value="15">:15</option>
+                        <option value="30">:30</option>
+                        <option value="45">:45</option>
+                        <option value="60">:60</option>
+                    </select>
+                </td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td class="rate" contenteditable="true"></td>
+                
+                <td>
+                    <button type="button" class="remove-btn" onclick="removeDayPart(this)">
+                        Remove
+                    </button>
+                </td>
+                
+                <td class="cost" contenteditable="false">$0.00</td>
+            </tr>
+            <tr>
+                <td contenteditable="true">Afternoons (3pm-6:30pm)</td>
+                <td class="ads" contenteditable="false"></td>
+                <td>
+                    <select name="duration">
+                        <option value="15">:15</option>
+                        <option value="30">:30</option>
+                        <option value="45">:45</option>
+                        <option value="60">:60</option>
+                    </select>
+                </td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td class="rate" contenteditable="true"></td>
+                
+                <td>
+                    <button type="button" class="remove-btn" onclick="removeDayPart(this)">
+                        Remove
+                    </button>
+                </td>
+                
+                <td class="cost" contenteditable="false">$0.00</td>
+            </tr>
+            <tr>
+                <td contenteditable="true">Sa-Su (9am-2pm)</td>
+                <td class="ads" contenteditable="false"></td>
+                <td>
+                    <select name="duration">
+                        <option value="15">:15</option>
+                        <option value="30">:30</option>
+                        <option value="45">:45</option>
+                        <option value="60">:60</option>
+                    </select>
+                </td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td class="rate" contenteditable="true"></td>
+                
+                <td>
+                    <button type="button" class="remove-btn" onclick="removeDayPart(this)">
+                        Remove
+                    </button>
+                </td>
+                
+                <td class="cost" contenteditable="false">$0.00</td>
+            </tr>
+            <tr>
+                <td contenteditable="true" >M-Su (12am-12pm Bonus)</td>
+                <td class="ads" contenteditable="false"></td>
+                <td>
+                    <select name="duration">
+                        <option value="15">:15</option>
+                        <option value="30">:30</option>
+                        <option value="45">:45</option>
+                        <option value="60">:60</option>
+                    </select>
+                </td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td contenteditable="true"></td>
+                <td class="rate" contenteditable="true"></td>
+                
+                <td>
+                    <button type="button" class="remove-btn" onclick="removeDayPart(this)">
+                        Remove
+                    </button>
+                </td>
+                
+                <td class="cost" contenteditable="false">$0.00</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr style="font-weight: bold;">
+                <td>Grand Total</td>
+                <td id="total-ads-wk">0</td>
+                <td></td>
+                <td id="total-mon">0</td>
+                <td id="total-tue">0</td>
+                <td id="total-wed">0</td>
+                <td id="total-thu">0</td>
+                <td id="total-fri">0</td>
+                <td id="total-sat">0</td>
+                <td id="total-sun">0</td>
+                <td></td>
+                <td id="grand-total-display">$0.00</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <section id="cost-totals">
+        <p>Monthly Total: <span id="monthly-total">$0.00</span></p>
+        <p>Yearly Total: <span id="yearly-total">$0.00</span></p>
+    </section>
+ 
+
+    <footer>
+        <br><br>
+        <a href="index.html">Back to Home</a>
+    </footer>
+    <script>
+    
+    <!-- Bria added corrected script -->
+<!--This is where the script for the section where the name of the client under select a
+week is located -->
+const clientInput = document.getElementById("client-name");
+const clientDisplay = document.getElementById("client-name-display");
+
+clientInput.addEventListener("input", function() {
+    clientDisplay.textContent = "Client: " + clientInput.value;
+});  
+
+function updatesSchedulerTitle() {
+    const name = clientInput.value || "client Name";
+    const range = document.getElementById("week-range-label").textContent.trim();
+    schedulerTitle.textContent = `${name} - ${range}`;
+}
+</script>
+
+
+    <script src="table.js"></script>
+</body>
+</html>
